@@ -1,0 +1,329 @@
+{
+ "updated": "2026-12-23",
+ "courses": [
+  {
+   "name": "AMDAL",
+   "folder": "16KtWvofMZrrIf5e83oBVoAT5adxHxCZZ",
+   "files": [
+    {
+     "id": "1wj_GFw11Bes3YNxdUQcIsvarTYSJ8y_k",
+     "title": "Sesi 1 - Pengantar AMDAL.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-22"
+    },
+    {
+     "id": "16rcBJkjzXw-xEcPMKkZuQvpdAUq00Gxz",
+     "title": "Sesi 2 - Regulasi AMDAL, Kelembagaan, dan Sanksi.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-22"
+    },
+    {
+     "id": "1S5PQHMH99z-1Fe5K1yAtwdvZxfWd97lz",
+     "title": "Sesi 3 - Tata Ruang, Penapisan, UKL-UPL, dan SPPL.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-22"
+    },
+    {
+     "id": "1MMQ5bQTziWoZG7mgV105Qr_bUiS0yH74",
+     "title": "Sesi 4 - Pelingkupan dan KA ANDAL.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-22"
+    },
+    {
+     "id": "1MmzuqvZt6iTmfWmuH4VyVNJJZORHjOfk",
+     "title": "Sesi 5 - Analisis Dampak Lingkungan (ANDAL).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-22"
+    },
+    {
+     "id": "1pd6b_WCDaNmoANWh05LbEglW9LfJTqsC",
+     "title": "Minggu 11 - Pertek Air Limbah.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-22"
+    },
+    {
+     "id": "1b_pNPqGNldMZz38t_IXSzmMKNEXo1L3W",
+     "title": "Pertek Emisi.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-22"
+    },
+    {
+     "id": "1y_JfvY8cDbRHEkxPOvCAmp7ZgtEzTErR",
+     "title": "Rintek Limbah B3.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "name": "Lingkungan Pertambangan",
+   "folder": "1vbfociqdGm18doBfhKqWQ8MowG1gbOej",
+   "files": [
+    {
+     "id": "1Zw66x7r9eS8JWK3_Z9XY_zCo4VZikUdF",
+     "title": "1. Pengantar Pengelolaan Lingkungan Pertambangan.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1hCNIL6ZhG-BIS1tZ4i7xukDuOuhDZbbC",
+     "title": "2. Karakteristik Industri Pertambangan.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1daM_6Z182IAVN18k358HdSJQSXmTUbNx",
+     "title": "9. Pengelolaan Sampah, Hidrokarbon, B3, dan Limbah B3 (2026).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1P38lZVExiC-wRCQnAgbngf4JNBaa6z1a",
+     "title": "12. Kriteria PROPER 2025 - Pengendalian Kerusakan Lahan, bagian 1 dari 2 (hlm 1-28).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1JKaVKnZFbcO8q8aGuWke1jHStrN7MmqM",
+     "title": "12. Kriteria PROPER 2025 - Pengendalian Kerusakan Lahan, bagian 2 dari 2 (hlm 29-51).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1lSq8m1rPFLY-AYfXt35EtZIxaVxIeBq5",
+     "title": "13. Standar Internasional Pengelolaan Lingkungan Pertambangan.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1sJ1Xi3yXxuzR1lkti81Jocxggwwb3nEF",
+     "title": "14. ComDev Bidang Lingkungan Hidup (2026).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1w_uo7g5uaROmZjkRIE_PpgmSmYdgGXd5",
+     "title": "Air Asam Tambang (AAT).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1UHPXWo1uzJmOxvw8Ss6Itnb5Te0byB14",
+     "title": "Batuan Penutup dan Tailing - Tata Kelola Material (2026).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1oYFvMRSb1vPWiFquM3-_EeadGKF7zY2p",
+     "title": "Reklamasi dan Pascatambang.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "11xLzS-NG_mtv7qjxLjZrcaPIi4yfoMoU",
+     "title": "Tata Kelola Air Tambang (2026).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "name": "Metode Numerik",
+   "folder": "1oMiMfhHCcqxhbS8rAM_NcsJwIVmjIyNR",
+   "files": [
+    {
+     "id": "18lSzEe5APOG_n5YIztLE1Hi_E9dCYqHM",
+     "title": "Pertemuan 8 - Pengenalan MATLAB untuk Analisis Numerik.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1f1d-yfVSGBPImlivwmf4TbredJcnTpfz",
+     "title": "Pertemuan 9 - Operasi Matematika dan Plotting.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1UTXZqJmnw-1V__GPk9GZbEQg_-MnWu2S",
+     "title": "Pertemuan 10 - Fungsi dan Looping.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1G8MZetyTNOZC1eyqWy5WfP2N7Kr2aujP",
+     "title": "Pertemuan 11 - Metode Newton-Raphson.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1Xj310mS50Zojzb9FQ7BEt_vAIezoaVIA",
+     "title": "Pertemuan 12 - Interpolasi dan Ekstrapolasi Linier.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "name": "Satuan Operasi",
+   "folder": "1azL9eR1pLKFpjKxxt-7CbeL6xg0HSCEb",
+   "files": [
+    {
+     "id": "1HncLYGqPAW8JmWtKGIpwnQEPyjP_9Emm",
+     "title": "Minggu 1 - Pengantar dan Konsep Dasar Satuan Operasi.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1uyAYfnVmPvfz7YvlXnqDz9AxDpE2z0Fm",
+     "title": "Minggu 2 - Screening dan Coarse Solids Reduction.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1falE6SEd77Q6OaL0i0tkaCbtpbmd-yi0",
+     "title": "Minggu 3 - Grit Removal.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1YFDNNmTL1RvsrzA17EVqFZZO4ZK5exqm",
+     "title": "Sesi 4 - Koagulasi (Flash Mixing).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "16TRDATFKhTizmvvXiQkLzp7gwOjm3mqs",
+     "title": "Sesi 5 - Flokulasi.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1ghEXUU_AngTUg0CpM_bfOl-tz562TBCR",
+     "title": "Sesi 6 - Sedimentasi, bagian 1 dari 2 (hlm 1-42, Teori dan Kriteria Desain).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1z6xCEoN5NwwdgZRYa0_Jittnh79nduXh",
+     "title": "Sesi 6 - Sedimentasi, bagian 2 dari 2 (hlm 43-94, Contoh Perhitungan dan Latihan).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1yNU46WTEfUIgVcEj14o-WPXGqhoUTnJy",
+     "title": "Sesi 7 - Filtrasi, bagian 1 dari 2 (hlm 1-57, Teori dan Backwash).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1kL9zAqwn7bms5TG6ZVKmVtK0sbPJkIV9",
+     "title": "Sesi 7 - Filtrasi, bagian 2 dari 2 (hlm 58-122, Desain dan Contoh Soal).pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1hbu8EEXNnY6ElGR8-O5nFiKUp3wb1jec",
+     "title": "Sesi 8 - Desinfeksi dan Proses Membran.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "name": "Satuan Proses",
+   "folder": "1Z51ZfKV0U8YgAPHlPEr9qSsrWAMutq8N",
+   "files": [
+    {
+     "id": "1DknVmm7Lgo_MM2EqXNBI4CifvOGtUd2E",
+     "title": "1b. Kuantitas dan Kualitas Air, bagian 1 dari 2.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1s0N3oMYK9UkH_MjHS1v-Iq5GzwT1u2dU",
+     "title": "1b. Kuantitas dan Kualitas Air, bagian 2 dari 2.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1gyLCDuRQ0hA3WBHNOfQ1paueD5u21n9r",
+     "title": "1c. Kuantitas dan Kualitas Air Limbah.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1gBmstGfk3Z4FqynhRHwwKl9VDg1dDych",
+     "title": "2. Diagram Alir Unit Operasi dan Unit Proses.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1DXnhtqhvD9epE8KWgr01P5SrlyjC44ZW",
+     "title": "2. Pre-Treatment - Aerasi, Pre-Klorinasi, dan Netralisasi.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1jfbddcFNhf9IhOci3pOavsiDJu6h52k9",
+     "title": "3. Koagulasi dan Flokulasi 1.pdf",
+     "mime": "application/pdf",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "12wURpDdo9AJYQlXnyx7aO3XhrmReTbBf",
+     "title": "6. Reaction Kinetics, Mass Balance, and Reactor Hydraulics.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "13oV4oL1aUS2kdbgvvVvHb2uNDcJJpPzt",
+     "title": "7. Microbial Growth, Substrate Utilization, and Conversion Process.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "17PMaBpto1FNFebAkInUHmFU7Oj6YE3AC",
+     "title": "8. Suspended Growth and Activated Sludge System.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1NvpJt-KjAjUbccr2Y6E0GHGNrCRFDwfK",
+     "title": "9. Attached Growth System.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1S_c96ytiuUFhMssYu2BV-DHBnMTWpNYk",
+     "title": "10. Stabilization Ponds.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1UeyAwuXSJil1P4GZU_hTz-T3qiZuqpaC",
+     "title": "11. Anaerobic Treatment Process.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1TEJCuHV3EhkoIKi9V2oMEAU0-T79FO5f",
+     "title": "12. Solid and Biosolids Treatment.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1LtxTuubJiw1RX5birXchtFwGhnfOWxvm",
+     "title": "13. Anaerobic and Aerobic Sludge Digestion.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "1odCTa9WzNy8MTmCJefd021i4gZSK0CAx",
+     "title": "14. Thermal Drying, Land Application, and Landfill Disposal.pptx",
+     "mime": "presentation",
+     "date": "2026-12-23"
+    }
+   ]
+  }
+ ]
+}
