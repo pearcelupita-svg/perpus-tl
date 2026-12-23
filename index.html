@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06120f">
 <meta name="robots" content="noindex">
-<meta name="description" content="Materi kuliah S1 Teknik Lingkungan, dikelompokkan per mata kuliah.">
+<meta name="description" content="Materi dan tugas S1 Teknik Lingkungan, dikelompokkan per mata kuliah.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -45,15 +45,17 @@ h2{font-size:17px;font-weight:700;margin:26px 2px 12px}
 .list{display:grid;gap:8px}
 .file{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .file b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.kind{flex:none;width:46px;padding:9px 0;border-radius:11px;text-align:center;font-size:12px;font-weight:800;background:#fecaca;color:#5f1111}
-.kind.Slide{background:#fde68a;color:#4a2c02}.kind.File{background:#cfe4dc;color:#14322a}
+.kind{flex:none;width:58px;padding:9px 0;border-radius:11px;text-align:center;font-size:12px;font-weight:800;background:#fecaca;color:#5f1111}
+.kind.Slide{background:#fde68a;color:#4a2c02}.kind.File,.kind.MATLAB{background:#cfe4dc;color:#14322a}
 .new{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;background:var(--hot);color:#2b1c00;font-size:12px;font-weight:700}
 .box{padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);margin-bottom:14px}
 .box p{margin:4px 0 14px;color:var(--mute)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:14px;font-weight:700;background:var(--hot);color:#2b1c00}
 .btn.alt{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
-.ask{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.tabs button{min-height:44px;border-radius:12px;text-align:center;font-weight:700;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--card2);color:var(--txt)}
 #q{width:100%;min-height:52px;padding:0 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:16px}
 #q::placeholder{color:var(--mute)}
 ol{margin:0 0 14px;padding-left:20px;color:var(--mute)}
@@ -76,7 +78,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <script src="config.js"></script>
 <script>
 'use strict';
-const URL_DATA=(window.PERPUS||{}).DATA_URL||'',KEY='perpus-tl-data',HAS='perpus-tl-akses';
+const URL_DATA=(window.PERPUS||{}).DATA_URL||'',KEY='perpus-tl-data-2',HAS='perpus-tl-akses-semua',ROOT='1LzjhN5qYJiiZJgW9JEtujQR7-rSXykY2';
 const $=s=>document.querySelector(s);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const el=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k in e&&k!=='style')e[k]=v;else e.setAttribute(k,v)}e.append(...kids.filter(x=>x!=null));return e};
@@ -84,8 +86,8 @@ const COLORS=['#fbbf24','#2dd4bf','#f87171','#e7efe9','#a3e635','#fb923c'];
 const byTitle=(a,b)=>a.localeCompare(b,'id',{numeric:true});
 const nice=t=>String(t||'Tanpa judul').replace(/\.(pdf|docx?|pptx?|xlsx?)$/i,'').replace(/_+/g,' ').trim();
 const okId=i=>/^[\w-]{10,}$/.test(i||'');
-const fileUrl=i=>`https://drive.google.com/file/d/${i}/view`,folderUrl=i=>`https://drive.google.com/drive/folders/${i}`;
-const kind=f=>/pdf/i.test(f.mime||f.title)?'PDF':/presentation|powerpoint|\.pptx?$/i.test((f.mime||'')+f.title)?'Slide':'File';
+const fileUrl=i=>`https://drive.google.com/file/d/${i}/view`,ROOT_URL='https://drive.google.com/drive/folders/'+ROOT;
+const kind=f=>/pdf/i.test(f.mime||f.title)?'PDF':/\.m$/i.test(f.title)?'MATLAB':/presentation|powerpoint|\.pptx?$/i.test((f.mime||'')+f.title)?'Slide':'File';
 const day=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})};
 const isNew=d=>{const n=Date.now()-new Date(d);return n>=-864e5&&n<7*864e5};
 
@@ -94,7 +96,7 @@ let data=null,note='',busy=false,installEvent=null;
 // Terima hanya bentuk data yang dikenal, supaya kiriman rusak tidak menghapus rak yang sudah tersimpan.
 function clean(raw){
   if(!raw||!Array.isArray(raw.courses)||!raw.courses.length)return null;
-  const courses=raw.courses.filter(c=>c&&c.name&&okId(c.folder)).map(c=>({name:String(c.name),folder:c.folder,files:(c.files||[]).filter(f=>f&&okId(f.id)).map(f=>({id:f.id,title:String(f.title||''),mime:String(f.mime||''),date:f.date})).sort((a,b)=>byTitle(a.title,b.title))})).sort((a,b)=>byTitle(a.name,b.name));
+  const courses=raw.courses.filter(c=>c&&c.name).map(c=>({name:String(c.name),files:(c.files||[]).filter(f=>f&&okId(f.id)).map(f=>({id:f.id,title:String(f.title||''),mime:String(f.mime||''),date:f.date,tab:f.tab==='Tugas'?'Tugas':'Materi',sec:String(f.sec||'Materi Kuliah')})).sort((a,b)=>byTitle(a.title,b.title))})).sort((a,b)=>byTitle(a.name,b.name));
   return courses.length?{updated:raw.updated,courses}:null;
 }
 async function get(url){
@@ -112,53 +114,60 @@ async function refresh(){
 }
 function status(){const s=$('#status');if(s)s.textContent=note}
 
-const view=()=>{const[v,x]=location.hash.slice(1).split('/');return{v:['search','access','c'].includes(v)?v:'home',x:decodeURIComponent(x||'')}};
+const view=()=>{const[v,x,t]=location.hash.slice(1).split('/');let n='';try{n=decodeURIComponent(x||'')}catch{}return{v:['search','access','c'].includes(v)?v:'home',x:n,t:t==='tugas'?'Tugas':'Materi'}};
 const go=h=>{location.hash=h};
 const all=()=>data.courses.flatMap(c=>c.files.map(f=>({...f,course:c.name})));
-const fileRow=(f,showCourse)=>el('a',{class:'file',href:fileUrl(f.id),target:'_blank',rel:'noopener'},el('span',{class:'kind '+kind(f)},kind(f)),el('span',{},el('b',{},nice(f.title)),el('span',{class:'sub'},[showCourse&&f.course,day(f.date)].filter(Boolean).join(', ')),isNew(f.date)?el('span',{class:'new'},'Baru'):null));
+const fileRow=(f,showCourse)=>el('a',{class:'file',href:fileUrl(f.id),target:'_blank',rel:'noopener'},el('span',{class:'kind '+kind(f)},kind(f)),el('span',{},el('b',{},nice(f.title)),el('span',{class:'sub'},[showCourse&&f.course,showCourse&&f.tab==='Tugas'&&'Tugas',day(f.date)].filter(Boolean).join(', ')),isNew(f.date)?el('span',{class:'new'},'Baru'):null));
 const foot=()=>el('div',{class:'status'},el('div',{id:'status',role:'status'},note),el('button',{type:'button',onclick:refresh},'Periksa sekarang'));
-const askLink=(c,cls)=>el('a',{class:cls,href:folderUrl(c.folder),target:'_blank',rel:'noopener','aria-label':'Minta akses '+c.name},'Minta akses');
+const count=(n,t)=>`${n} ${t}`;
+const askBox=()=>{
+  if(store.get(HAS))return null;
+  return el('section',{class:'box'},el('b',{},'Minta akses sekali untuk semuanya'),el('p',{},'Tekan Minta akses, lalu kirim permintaannya di Google Drive. Setelah disetujui, semua materi dan tugas bisa dibuka, termasuk yang ditambahkan nanti.'),
+    el('div',{class:'row'},el('a',{class:'btn',href:ROOT_URL,target:'_blank',rel:'noopener'},'Minta akses'),el('button',{type:'button',class:'btn alt',onclick:()=>{store.set(HAS,true);render()}},'Aku sudah punya akses')));
+};
 
 function home(){
   const files=all(),recent=files.filter(f=>isNew(f.date)).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
   return[
-    el('header',{class:'top'},el('img',{src:'icons/icon-192.png',alt:''}),el('div',{},el('h1',{},'Perpustakaan Teknik Lingkungan'),el('p',{class:'sub'},'Materi kuliah S1 per mata kuliah'))),
-    el('section',{class:'hero'},el('b',{},`${files.length} materi`),el('p',{},`dari ${data.courses.length} mata kuliah. Pertama kali buka? Minta akses dulu di menu Akses.`)),
+    el('header',{class:'top'},el('img',{src:'icons/icon-192.png',alt:''}),el('div',{},el('h1',{},'Perpustakaan Teknik Lingkungan'),el('p',{class:'sub'},'Materi dan tugas S1 per mata kuliah'))),
+    el('section',{class:'hero'},el('b',{},count(files.filter(f=>f.tab==='Materi').length,'materi')),el('p',{},`dan ${count(files.filter(f=>f.tab==='Tugas').length,'tugas')} dari ${data.courses.length} mata kuliah`)),
+    askBox()&&el('div',{style:'margin-top:14px'},askBox()),
     el('h2',{},'Mata kuliah'),
-    el('div',{class:'grid'},...data.courses.map(c=>el('button',{type:'button',class:'course',onclick:()=>go('c/'+encodeURIComponent(c.folder))},
+    el('div',{class:'grid'},...data.courses.map(c=>el('button',{type:'button',class:'course',onclick:()=>go('c/'+encodeURIComponent(c.name))},
       el('span',{class:'spines','aria-hidden':'true'},...c.files.slice(0,14).map((f,i)=>el('i',{style:`height:${55+(f.id.charCodeAt(5)*7+i*13)%45}%;background:${COLORS[(i+c.name.length)%COLORS.length]}`}))),
-      el('span',{},el('b',{},c.name),el('br'),el('span',{class:'sub'},c.files.length?`${c.files.length} materi`:'Belum ada materi'))))),
+      el('span',{},el('b',{},c.name),el('br'),el('span',{class:'sub'},summary(c)))))),
     recent.length?el('h2',{},'Baru ditambahkan'):null,
     recent.length?el('div',{class:'list'},...recent.map(f=>fileRow(f,true))):null,foot()];
 }
-function course(folder){
-  const c=data.courses.find(x=>x.folder===folder);if(!c)return home();
-  const has=store.get(HAS)||[],mine=has.includes(folder);
-  const mark=()=>{store.set(HAS,mine?has.filter(x=>x!==folder):[...has,folder]);render()};
+const part=(c,t)=>c.files.filter(f=>f.tab===t);
+const summary=c=>[count(part(c,'Materi').length,'materi'),part(c,'Tugas').length&&count(part(c,'Tugas').length,'tugas')].filter(Boolean).join(', ');
+function course(name,tab){
+  const c=data.courses.find(x=>x.name===name);if(!c)return home();
+  const list=part(c,tab),secs=[...new Set(list.map(f=>f.sec))].sort((a,b)=>(b==='Materi Kuliah')-(a==='Materi Kuliah')||byTitle(a,b));
   return[
-    el('header',{class:'top'},el('button',{type:'button',class:'back','aria-label':'Kembali ke rak',onclick:()=>go('home')},'←'),el('div',{},el('h1',{},c.name),el('p',{class:'sub'},`${c.files.length} materi`))),
-    mine?null:el('section',{class:'box'},el('b',{},'Minta akses dulu'),el('p',{},'Tekan Minta akses, lalu kirim permintaannya di Google Drive. Setelah disetujui, semua materi di mata kuliah ini bisa dibuka, termasuk yang ditambahkan nanti.'),el('div',{class:'row'},askLink(c,'btn'),el('button',{type:'button',class:'btn alt',onclick:mark},'Aku sudah punya akses'))),
-    c.files.length?el('div',{class:'list'},...c.files.map(f=>fileRow(f))):el('p',{class:'empty'},'Belum ada materi di mata kuliah ini.'),
-    mine?el('div',{class:'status'},el('button',{type:'button',onclick:mark},'File tidak bisa dibuka? Minta akses')):null,foot()];
+    el('header',{class:'top'},el('button',{type:'button',class:'back','aria-label':'Kembali ke rak',onclick:()=>go('home')},'←'),el('div',{},el('h1',{},c.name),el('p',{class:'sub'},summary(c)))),
+    askBox(),
+    el('div',{class:'tabs',role:'group','aria-label':'Jenis file'},...['Materi','Tugas'].map(t=>el('button',{type:'button','aria-pressed':String(t===tab),onclick:()=>go('c/'+encodeURIComponent(c.name)+(t==='Tugas'?'/tugas':''))},`${t} (${part(c,t).length})`))),
+    ...(list.length?secs.flatMap(s=>[secs.length>1||s!=='Tugas'?el('h2',{},s):null,el('div',{class:'list'},...list.filter(f=>f.sec===s).map(f=>fileRow(f)))]):[el('p',{class:'empty'},tab==='Tugas'?'Belum ada tugas di mata kuliah ini.':'Belum ada materi di mata kuliah ini.')]),foot()];
 }
 function results(){
-  const words=$('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),hit=all().filter(f=>words.every(w=>(f.title+' '+f.course).toLowerCase().includes(w)));
+  const words=$('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),hit=all().filter(f=>words.every(w=>(f.title+' '+f.course+' '+f.tab).toLowerCase().includes(w)));
   $('#hits').replaceChildren(...(hit.length?hit.map(f=>fileRow(f,true)):[el('p',{class:'empty'},'Tidak ada judul yang cocok. Coba kata lain.')]));
 }
-function search(){return[el('header',{class:'top'},el('h1',{},'Cari materi')),el('input',{id:'q',type:'search',placeholder:'Judul atau mata kuliah','aria-label':'Cari judul atau mata kuliah',autocomplete:'off',oninput:results}),el('div',{id:'hits',class:'list',style:'margin-top:16px'}),foot()]}
+function search(){return[el('header',{class:'top'},el('h1',{},'Cari materi')),el('input',{id:'q',type:'search',placeholder:'Judul, mata kuliah, atau "tugas"','aria-label':'Cari judul atau mata kuliah',autocomplete:'off',oninput:results}),el('div',{id:'hits',class:'list',style:'margin-top:16px'}),foot()]}
 function access(){
   const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   return[el('header',{class:'top'},el('h1',{},'Akses dan install')),
-    el('section',{class:'box'},el('b',{},'Minta akses materi'),el('p',{},'File disimpan di Google Drive. Kirim permintaan sekali untuk tiap mata kuliah, lalu tunggu disetujui.'),...data.courses.map(c=>el('div',{class:'ask'},el('b',{},c.name),askLink(c,'btn alt')))),
+    askBox()||el('section',{class:'box'},el('b',{},'Kamu sudah menandai punya akses'),el('p',{},'Kalau file tetap tidak bisa dibuka, pastikan akun Google yang dipakai sama dengan yang disetujui, atau minta akses lagi.'),el('button',{type:'button',class:'btn alt',onclick:()=>{store.set(HAS,false);render()}},'Minta akses lagi')),
     app?el('section',{class:'box'},el('b',{},'Sudah ter-install'),el('p',{style:'margin-bottom:0'},'Materi baru muncul sendiri setiap kali app dibuka.')):
     el('section',{class:'box'},el('b',{},'Install di perangkatmu'),
       installEvent?el('p',{},'App akan muncul di layar utama seperti aplikasi biasa.'):ios?el('ol',{style:'margin-top:8px'},el('li',{},'Buka halaman ini di Safari.'),el('li',{},'Tekan tombol Bagikan.'),el('li',{},'Pilih Tambah ke Layar Utama.')):el('p',{style:'margin-bottom:0'},'Buka menu Chrome atau Edge, lalu pilih Install aplikasi atau Tambahkan ke layar utama.'),
       installEvent?el('button',{type:'button',class:'btn',onclick:async()=>{const e=installEvent;installEvent=null;e.prompt();await e.userChoice;render()}},'Install'):null),foot()];
 }
 function render(){
-  const{v,x}=view();
+  const{v,x,t}=view();
   document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.v===(v==='c'?'home':v);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
-  const kids=!data?[el('header',{class:'top'},el('h1',{},'Perpustakaan Teknik Lingkungan')),foot()]:v==='c'?course(x):v==='search'?search():v==='access'?access():home();
+  const kids=!data?[el('header',{class:'top'},el('h1',{},'Perpustakaan Teknik Lingkungan')),foot()]:v==='c'?course(x,t):v==='search'?search():v==='access'?access():home();
   $('#app').replaceChildren(...kids.filter(Boolean));
   if(data&&v==='search')results();
 }

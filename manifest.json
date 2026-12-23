@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Perpustakaan Teknik Lingkungan",
   "short_name": "Perpus TL",
-  "description": "Materi kuliah S1 Teknik Lingkungan, dikelompokkan per mata kuliah.",
+  "description": "Materi dan tugas S1 Teknik Lingkungan, dikelompokkan per mata kuliah.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
